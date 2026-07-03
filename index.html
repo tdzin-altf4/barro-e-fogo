@@ -95,7 +95,13 @@
   .foot-row{display:flex; justify-content:space-between; flex-wrap:wrap; gap:14px; font-size:12.5px; color:var(--char-soft);}
 
   @media(max-width:900px){
-    .nav-links{display:none;} .menu-toggle{display:block;}
+    .nav-links{
+      display:none; position:fixed; top:64px; left:0; right:0; z-index:60;
+      flex-direction:column; align-items:center; gap:22px;
+      background:var(--sand); border-bottom:2px solid var(--char); padding:26px 0;
+    }
+    .nav-links.open{display:flex;}
+    .menu-toggle{display:block;}
     .hero-inner{grid-template-columns:1fr;}
     h1{font-size:34px;}
     .pieces{grid-template-columns:1fr 1fr;}
@@ -110,13 +116,13 @@
 <nav>
   <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
     <div class="brand">Barro <span>&</span> Fogo</div>
-    <div class="nav-links">
+    <div class="nav-links" id="navLinks">
       <a href="#pecas">Peças</a>
       <a href="#processo">Processo</a>
       <a href="#oficinas">Oficinas</a>
       <a href="#contato">Visitar</a>
     </div>
-    <button class="menu-toggle" aria-label="Menu">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
   </div>
 </nav>
 
@@ -167,7 +173,7 @@
       </div>
     </div>
     <div class="piece">
-      <div class="piece-photo"><img src="https://images.unsplash.com/photo-1610375461369-d613b564f4e0?fm=jpg&q=80&w=500&auto=format&fit=crop" alt="Prato de cerâmica raso em tom escuro"></div>
+      <div class="piece-photo"><img src="https://images.pexels.com/photos/6294160/pexels-photo-6294160.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Prato de cerâmica raso em tom escuro"></div>
       <div class="piece-info">
         <h3>Prato Raso</h3>
         <p>Esmalte carvão fosco, 24cm.</p>
@@ -240,6 +246,15 @@
     <div>QUEIMA A LENHA · PEÇAS FEITAS À MÃO</div>
   </div>
 </footer>
+
+<script>
+  const menuToggle = document.getElementById('menuToggle');
+  const navLinks = document.getElementById('navLinks');
+  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  navLinks.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => navLinks.classList.remove('open'));
+  });
+</script>
 
 </body>
 </html>
