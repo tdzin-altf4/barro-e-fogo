@@ -47,8 +47,21 @@
     aspect-ratio:1/1; border-radius:50%; overflow:hidden;
     border:12px solid var(--char);
     box-shadow:0 0 0 4px var(--sand);
+    will-change:transform;
   }
   .wheel img{width:100%; height:100%; object-fit:cover; display:block;}
+
+  /* Reveal suave ao rolar (sem blur) */
+  .reveal{
+    opacity:0; transform:translateY(26px);
+    transition:opacity .7s ease, transform .7s ease;
+  }
+  .reveal.in-view{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    .wheel{ transform:none !important; }
+    .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+  }
 
   section{padding:85px 0;}
   .section-head{max-width:560px; margin-bottom:52px;}
@@ -135,20 +148,20 @@
       <a href="#pecas" class="btn btn-solid">Ver coleção atual</a>
       <a href="#oficinas" class="btn btn-line">Fazer uma oficina</a>
     </div>
-    <div class="wheel">
+    <div class="wheel" id="potterWheel">
       <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Ceramista trabalhando peça no torno">
     </div>
   </div>
 </header>
 
 <section id="pecas" class="wrap">
-  <div class="section-head">
+  <div class="section-head reveal">
     <div class="eyebrow">Coleção Terracota, 2026</div>
     <h2>Peças <em>disponíveis</em> agora</h2>
     <p>Cada esmalte reage de um jeito diferente à queima — as cores variam levemente entre peças da mesma leva.</p>
   </div>
   <div class="pieces">
-    <div class="piece">
+    <div class="piece reveal">
       <div class="piece-photo"><img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?fm=jpg&q=80&w=500&auto=format&fit=crop" alt="Tigela de cerâmica esmaltada em terracota"></div>
       <div class="piece-info">
         <h3>Tigela Funda</h3>
@@ -156,7 +169,7 @@
         <div class="price">R$ 96</div>
       </div>
     </div>
-    <div class="piece">
+    <div class="piece reveal" style="transition-delay:.06s">
       <div class="piece-photo"><img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?fm=jpg&q=80&w=500&auto=format&fit=crop" alt="Caneca de cerâmica feita à mão"></div>
       <div class="piece-info">
         <h3>Caneca Torneada</h3>
@@ -164,7 +177,7 @@
         <div class="price">R$ 68</div>
       </div>
     </div>
-    <div class="piece">
+    <div class="piece reveal" style="transition-delay:.12s">
       <div class="piece-photo"><img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?fm=jpg&q=80&w=500&auto=format&fit=crop" alt="Jarra de cerâmica artesanal"></div>
       <div class="piece-info">
         <h3>Jarra para Água</h3>
@@ -172,7 +185,7 @@
         <div class="price">R$ 145</div>
       </div>
     </div>
-    <div class="piece">
+    <div class="piece reveal" style="transition-delay:.18s">
       <div class="piece-photo"><img src="https://images.pexels.com/photos/6294160/pexels-photo-6294160.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Prato de cerâmica raso em tom escuro"></div>
       <div class="piece-info">
         <h3>Prato Raso</h3>
@@ -185,36 +198,36 @@
 
 <div class="process-band">
   <div class="wrap" style="display:block;">
-    <div class="process-head">
+    <div class="process-head reveal">
       <div class="eyebrow">Do bloco de barro à peça pronta</div>
       <h2>Quatro semanas, <em style="color:var(--clay);">nenhum atalho</em></h2>
     </div>
   </div>
   <div class="wrap">
-    <div class="p-step"><div class="num">01</div><h3>Centragem</h3><p>O barro é centrado no torno e aberto à mão, sem molde.</p></div>
-    <div class="p-step"><div class="num">02</div><h3>Secagem</h3><p>Sete dias em temperatura ambiente até atingir o ponto de couro.</p></div>
-    <div class="p-step"><div class="num">03</div><h3>Primeira queima</h3><p>Biscoito a 900°C, que estabiliza a peça para receber esmalte.</p></div>
-    <div class="p-step"><div class="num">04</div><h3>Queima final</h3><p>Forno a lenha a 1280°C — a fumaça é o que cria as variações únicas.</p></div>
+    <div class="p-step reveal"><div class="num">01</div><h3>Centragem</h3><p>O barro é centrado no torno e aberto à mão, sem molde.</p></div>
+    <div class="p-step reveal" style="transition-delay:.06s"><div class="num">02</div><h3>Secagem</h3><p>Sete dias em temperatura ambiente até atingir o ponto de couro.</p></div>
+    <div class="p-step reveal" style="transition-delay:.12s"><div class="num">03</div><h3>Primeira queima</h3><p>Biscoito a 900°C, que estabiliza a peça para receber esmalte.</p></div>
+    <div class="p-step reveal" style="transition-delay:.18s"><div class="num">04</div><h3>Queima final</h3><p>Forno a lenha a 1280°C — a fumaça é o que cria as variações únicas.</p></div>
   </div>
 </div>
 
 <section id="oficinas" class="wrap">
-  <div class="section-head">
+  <div class="section-head reveal">
     <div class="eyebrow">Aprenda no torno</div>
     <h2>Próximas <em>oficinas abertas</em></h2>
   </div>
   <div class="workshops">
-    <div class="w-row">
+    <div class="w-row reveal">
       <div class="w-date">Sáb, 18 jul</div>
       <div><h3>Introdução ao torno</h3><p>4h · Sem experiência necessária · Leva sua peça pra casa em 3 semanas</p></div>
       <div class="w-vagas">3 vagas</div>
     </div>
-    <div class="w-row">
+    <div class="w-row reveal" style="transition-delay:.06s">
       <div class="w-date">Dom, 26 jul</div>
       <div><h3>Esmaltação e queima</h3><p>3h · Para quem já tem peças biscoitadas em casa</p></div>
       <div class="w-vagas">Esgotado</div>
     </div>
-    <div class="w-row">
+    <div class="w-row reveal" style="transition-delay:.12s">
       <div class="w-date">Sáb, 8 ago</div>
       <div><h3>Modelagem livre</h3><p>3h · Técnicas de rolo e placa, sem uso do torno</p></div>
       <div class="w-vagas">6 vagas</div>
@@ -254,6 +267,36 @@
   navLinks.querySelectorAll('a').forEach(link => {
     link.addEventListener('click', () => navLinks.classList.remove('open'));
   });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (!reduceMotion) {
+    // Roda de oleiro gira conforme a rolagem, como se estivesse sendo torneada
+    const potterWheel = document.getElementById('potterWheel');
+    function onScroll() {
+      if (potterWheel) {
+        potterWheel.style.transform = `rotate(${window.scrollY * 0.25}deg)`;
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  // Elementos aparecem suavemente ao entrar na tela
+  const revealTargets = document.querySelectorAll('.reveal');
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealTargets.forEach(el => el.classList.add('in-view'));
+  } else {
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealTargets.forEach(el => revealObserver.observe(el));
+  }
 </script>
 
 </body>
