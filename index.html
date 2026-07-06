@@ -4,6 +4,42 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Barro & Fogo — Ateliê de Cerâmica</title>
+<meta name="description" content="Barro & Fogo — cerâmica utilitária feita à mão no torno, com queima em forno a lenha.">
+<link rel="canonical" href="https://tdzin-altf4.github.io/barro-e-fogo/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23EDE0CF'/%3E%3Cpath d='M11,9 h10 l-1.5,17 a2,2 0 0 1 -2,1.8 h-3 a2,2 0 0 1 -2,-1.8 z' fill='%23C97D53'/%3E%3Crect x='10' y='7' width='12' height='3' rx='1' fill='%238A4A2C'/%3E%3C/svg%3E">
+
+<meta property="og:title" content="Barro & Fogo — Ateliê de Cerâmica">
+<meta property="og:description" content="Cerâmica utilitária feita à mão no torno, com queima em forno a lenha.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://tdzin-altf4.github.io/barro-e-fogo/">
+<meta property="og:image" content="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?fm=jpg&q=80&w=1200&auto=format&fit=crop">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Barro & Fogo — Ateliê de Cerâmica">
+<meta name="twitter:description" content="Cerâmica utilitária feita à mão no torno, com queima em forno a lenha.">
+<meta name="twitter:image" content="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?fm=jpg&q=80&w=1200&auto=format&fit=crop">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "name": "Barro & Fogo",
+  "description": "Ateliê de cerâmica utilitária feita à mão no torno, com queima em forno a lenha.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Alameda dos Oleiros, 77",
+    "addressLocality": "Manaus",
+    "addressRegion": "AM"
+  },
+  "telephone": "+5592998881122",
+  "email": "oi@barroefogo.com.br",
+  "openingHoursSpecification": {
+    "@type": "OpeningHoursSpecification",
+    "dayOfWeek": ["Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "opens": "09:00",
+    "closes": "17:00"
+  }
+}
+</script>
 <style>
   :root{
     --clay:#C97D53;
@@ -19,6 +55,11 @@
   html{scroll-behavior:smooth;}
   body{background:var(--sand); color:var(--char); font-family:'Segoe UI', -apple-system, Helvetica, Arial, sans-serif; line-height:1.6;}
   a{color:inherit; text-decoration:none;}
+  a:focus-visible, button:focus-visible{outline:2px solid var(--clay-deep); outline-offset:3px; border-radius:2px;}
+
+  .skip-link{position:absolute; left:-999px; top:auto; background:var(--char); color:var(--sand); padding:12px 20px; z-index:100; font-size:13px;}
+  .skip-link:focus{left:16px; top:16px;}
+
   .wrap{max-width:1100px; margin:0 auto; padding:0 36px;}
   .display{font-family:Georgia,'Iowan Old Style',serif;}
 
@@ -59,8 +100,11 @@
   .reveal.in-view{ opacity:1; transform:translateY(0); }
 
   @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
     .wheel{ transform:none !important; }
     .reveal{ opacity:1 !important; transform:none !important; transition:none; }
+    .piece .piece-photo img{ transition:none; }
+    .piece .piece-photo:hover img{ transform:none; }
   }
 
   section{padding:85px 0;}
@@ -74,7 +118,8 @@
   .pieces{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line);}
   .piece{background:var(--sand); padding:0;}
   .piece .piece-photo{aspect-ratio:1/1; overflow:hidden;}
-  .piece .piece-photo img{width:100%; height:100%; object-fit:cover; display:block;}
+  .piece .piece-photo img{width:100%; height:100%; object-fit:cover; display:block; transition:transform .4s ease;}
+  .piece .piece-photo:hover img{transform:scale(1.03);}
   .piece .piece-info{padding:22px 22px 26px;}
   .piece h3{font-family:Georgia,serif; font-weight:400; font-size:19px; margin-bottom:8px;}
   .piece p{font-size:13.5px; color:var(--char-soft); margin-bottom:14px;}
@@ -122,9 +167,18 @@
     .w-row{grid-template-columns:1fr; gap:6px;}
     .contact-grid{grid-template-columns:1fr;}
   }
+
+  @media(max-width:380px){
+    .wrap{padding:0 20px;}
+    h1{font-size:28px;}
+    h2{font-size:26px;}
+    .pieces{grid-template-columns:1fr;}
+  }
 </style>
 </head>
 <body>
+
+<a href="#conteudo" class="skip-link">Pular para o conteúdo</a>
 
 <nav>
   <div class="nav-row wrap" style="padding-left:0; padding-right:0;">
@@ -135,11 +189,11 @@
       <a href="#oficinas">Oficinas</a>
       <a href="#contato">Visitar</a>
     </div>
-    <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+    <button class="menu-toggle" id="menuToggle" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">☰</button>
   </div>
 </nav>
 
-<header class="hero wrap">
+<header class="hero wrap" id="conteudo">
   <div class="hero-inner">
     <div>
       <div class="eyebrow">Ateliê de cerâmica utilitária</div>
@@ -149,7 +203,7 @@
       <a href="#oficinas" class="btn btn-line">Fazer uma oficina</a>
     </div>
     <div class="wheel" id="potterWheel">
-      <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Ceramista trabalhando peça no torno">
+      <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?fm=jpg&q=80&w=700&auto=format&fit=crop" alt="Ceramista trabalhando peça no torno" width="700" height="700" fetchpriority="high">
     </div>
   </div>
 </header>
@@ -162,7 +216,7 @@
   </div>
   <div class="pieces">
     <div class="piece reveal">
-      <div class="piece-photo"><img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?fm=jpg&q=80&w=500&auto=format&fit=crop" alt="Tigela de cerâmica esmaltada em terracota"></div>
+      <div class="piece-photo"><img src="https://images.unsplash.com/photo-1610701596007-11502861dcfa?fm=jpg&q=80&w=500&auto=format&fit=crop" alt="Tigela de cerâmica esmaltada em terracota" width="500" height="500" loading="lazy"></div>
       <div class="piece-info">
         <h3>Tigela Funda</h3>
         <p>Esmalte terracota, 16cm de diâmetro.</p>
@@ -170,7 +224,7 @@
       </div>
     </div>
     <div class="piece reveal" style="transition-delay:.06s">
-      <div class="piece-photo"><img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?fm=jpg&q=80&w=500&auto=format&fit=crop" alt="Caneca de cerâmica feita à mão"></div>
+      <div class="piece-photo"><img src="https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?fm=jpg&q=80&w=500&auto=format&fit=crop" alt="Caneca de cerâmica feita à mão" width="500" height="500" loading="lazy"></div>
       <div class="piece-info">
         <h3>Caneca Torneada</h3>
         <p>Esmalte musgo, alça sólida ao corpo.</p>
@@ -178,7 +232,7 @@
       </div>
     </div>
     <div class="piece reveal" style="transition-delay:.12s">
-      <div class="piece-photo"><img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?fm=jpg&q=80&w=500&auto=format&fit=crop" alt="Jarra de cerâmica artesanal"></div>
+      <div class="piece-photo"><img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?fm=jpg&q=80&w=500&auto=format&fit=crop" alt="Jarra de cerâmica artesanal" width="500" height="500" loading="lazy"></div>
       <div class="piece-info">
         <h3>Jarra para Água</h3>
         <p>Esmalte cobre queimado, 1.2 litro.</p>
@@ -186,7 +240,7 @@
       </div>
     </div>
     <div class="piece reveal" style="transition-delay:.18s">
-      <div class="piece-photo"><img src="https://images.pexels.com/photos/6294160/pexels-photo-6294160.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Prato de cerâmica raso em tom escuro"></div>
+      <div class="piece-photo"><img src="https://images.pexels.com/photos/6294160/pexels-photo-6294160.jpeg?auto=compress&cs=tinysrgb&w=500" alt="Prato de cerâmica raso em tom escuro" width="500" height="500" loading="lazy"></div>
       <div class="piece-info">
         <h3>Prato Raso</h3>
         <p>Esmalte carvão fosco, 24cm.</p>
@@ -196,7 +250,7 @@
   </div>
 </section>
 
-<div class="process-band">
+<div class="process-band" id="processo">
   <div class="wrap" style="display:block;">
     <div class="process-head reveal">
       <div class="eyebrow">Do bloco de barro à peça pronta</div>
@@ -242,13 +296,13 @@
         <div class="eyebrow">Visite o ateliê</div>
         <h2>O forno acende <em>toda sexta</em></h2>
       </div>
-      <a href="#" class="btn btn-solid">Reservar oficina</a>
+      <a href="https://wa.me/5592998881122" class="btn btn-solid" target="_blank" rel="noopener">Reservar oficina</a>
     </div>
     <div>
       <div class="info-row"><span>Endereço</span>Alameda dos Oleiros, 77 — Manaus, AM</div>
       <div class="info-row"><span>Horário do ateliê</span>Terça a sábado, 9h às 17h</div>
-      <div class="info-row"><span>Telefone</span>(92) 99888-1122</div>
-      <div class="info-row"><span>E-mail</span>oi@barroefogo.com.br</div>
+      <div class="info-row"><span>Telefone</span><a href="tel:+5592998881122">(92) 99888-1122</a></div>
+      <div class="info-row"><span>E-mail</span><a href="mailto:oi@barroefogo.com.br">oi@barroefogo.com.br</a></div>
     </div>
   </div>
 </section>
@@ -263,9 +317,15 @@
 <script>
   const menuToggle = document.getElementById('menuToggle');
   const navLinks = document.getElementById('navLinks');
-  menuToggle.addEventListener('click', () => navLinks.classList.toggle('open'));
+  menuToggle.addEventListener('click', () => {
+    const isOpen = navLinks.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(isOpen));
+  });
   navLinks.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => navLinks.classList.remove('open'));
+    link.addEventListener('click', () => {
+      navLinks.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    });
   });
 
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
